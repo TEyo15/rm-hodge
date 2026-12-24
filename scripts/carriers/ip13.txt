@@ -1,0 +1,15 @@
+p=17  W-factor ['(x + 17, 2)']  f_p(Z[pi,pibar])=4 Mat([2, 2])   f_p(Z[pi])=1156 [2, 2; 17, 2]   [O_L:Z[pi,pibar]]=3264
+p=23  W-factor ['(x + 23, 2)']  f_p(Z[pi,pibar])=8 Mat([2, 3])   f_p(Z[pi])=4232 [2, 3; 23, 2]   [O_L:Z[pi,pibar]]=5888
+p=29  W-factor ['(x + 29, 2)']  f_p(Z[pi,pibar])=20 [2, 2; 5, 1]   f_p(Z[pi])=16820 [2, 2; 5, 1; 29, 2]   [O_L:Z[pi,pibar]]=139200
+p=43  W-factor ['(x - 43, 2)']  f_p(Z[pi,pibar])=12 [2, 2; 3, 1]   f_p(Z[pi])=22188 [2, 2; 3, 1; 43, 2]   [O_L:Z[pi,pibar]]=74304
+p=53  W-factor ['(x + 53, 2)']  f_p(Z[pi,pibar])=44 [2, 2; 11, 1]   f_p(Z[pi])=123596 [2, 2; 11, 1; 53, 2]   [O_L:Z[pi,pibar]]=1231296
+p=61  W-factor ['(x + 61, 2)']  f_p(Z[pi,pibar])=24 [2, 3; 3, 1]   f_p(Z[pi])=89304 [2, 3; 3, 1; 61, 2]   [O_L:Z[pi,pibar]]=421632
+p=79  W-factor ['(x - 79, 2)']  f_p(Z[pi,pibar])=28 [2, 2; 7, 1]   f_p(Z[pi])=174748 [2, 2; 7, 1; 79, 2]   [O_L:Z[pi,pibar]]=2972928
+p=101  W-factor ['(x - 101, 2)']  f_p(Z[pi,pibar])=8 Mat([2, 3])   f_p(Z[pi])=81608 [2, 3; 101, 2]   [O_L:Z[pi,pibar]]=329664
+p=103 no split: [x - 103, 4; x + 103, 2]
+p=107  W-factor ['(x + 107, 2)']  f_p(Z[pi,pibar])=56 [2, 3; 7, 1]   f_p(Z[pi])=641144 [2, 3; 7, 1; 107, 2]   [O_L:Z[pi,pibar]]=12079872
+p=113  W-factor ['(x - 113, 2)']  f_p(Z[pi,pibar])=16 Mat([2, 4])   f_p(Z[pi])=204304 [2, 4; 113, 2]   [O_L:Z[pi,pibar]]=86784
+p=127  W-factor ['(x + 127, 2)']  f_p(Z[pi,pibar])=16 Mat([2, 4])   f_p(Z[pi])=258064 [2, 4; 127, 2]   [O_L:Z[pi,pibar]]=1170432
+p=131  W-factor ['(x + 131, 2)']  f_p(Z[pi,pibar])=8 Mat([2, 3])   f_p(Z[pi])=137288 [2, 3; 131, 2]   [O_L:Z[pi,pibar]]=100608
+p=139  W-factor ['(x + 139, 2)']  f_p(Z[pi,pibar])=40 [2, 3; 5, 1]   f_p(Z[pi])=772840 [2, 3; 5, 1; 139, 2]   [O_L:Z[pi,pibar]]=2668800
+p=157  W-factor ['(x + 157, 2)']  f_p(Z[pi,pibar])=72 [2, 3; 3, 2]   f_p(Z[pi])=1774728 [2, 3; 3, 2; 157, 2]   [O_L:Z[pi,pibar]]=3255552
