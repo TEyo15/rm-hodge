@@ -60,11 +60,11 @@ The `.txt` and `.pkl` files are saved outputs of these runs.
 
 ## Paper
 
-T. Eyo, *The Hodge and Tate Conjectures from the Closure Principles of Relational Mathematics*, preprint, Zenodo, 2026, doi:10.5281/zenodo.TBD-HODGE.
+T. Eyo, *The Hodge and Tate Conjectures from the Closure Principles of Relational Mathematics*, preprint, Zenodo, 2026, doi:10.5281/zenodo.25586261.
 
 ## How to cite
 
-T. Eyo, *rm-hodge: Lean 4 formalization for the Hodge conjecture in Relational Mathematics*, 2026, doi:10.5281/zenodo.TBD-CODE-HODGE.
+T. Eyo, *rm-hodge: Lean 4 formalization for the Hodge conjecture in Relational Mathematics*, 2026, doi:10.5281/zenodo.25585737.
 
 ## Licence
 
