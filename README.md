@@ -1,6 +1,6 @@
 # rm-hodge
 
-Lean 4 formalization and computation scripts for the paper *The Hodge and Tate Conjectures from the Closure Principles of Relational Mathematics*.
+Lean 4 formalization and computation scripts for the paper *The Hodge and Tate Conjectures from the Axioms of Relational Mathematics*.
 
 ## What the check establishes, and what it does not
 
