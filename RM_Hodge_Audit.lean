@@ -5,7 +5,7 @@ open Lean Meta Elab Command
 # Audit of the RM Hodge chain
 
 2. A direct scan: every declaration of the namespaces `RMHodge` and `RMLogic` is checked for a
-   constant of the `Classical` namespace in its own statement or proof term (ruling A50: excluded
+   constant of the `Classical` namespace in its own statement or proof term (paper, Section 2: excluded
    middle and description enter only as the named hypotheses of `RM_Logic.lean`). Uses of
    `Classical.choice` inside Mathlib (real numbers, `ENNReal`, cardinalities, analytic functions)
 3. The list of hypotheses of `RMHodge.hodge`: what the theorem assumes.

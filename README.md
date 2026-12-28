@@ -4,13 +4,13 @@ Lean 4 formalization and computation scripts for the paper *The Hodge and Tate C
 
 ## What the check establishes, and what it does not
 
-Lean checks that the Hodge conjecture follows from named hypotheses. `RMHodge.hodge` proves that, from `PrinciplesFinite` (the three principles over finite fields), `CitedComplex` (Rosenschon–Srinivas) and `PlacesModel` (places close together, for models), every complex variety satisfies the rational Hodge conjecture in every codimension; `RMHodge.tate` proves the Tate conjecture over finite fields from `PrinciplesFinite` and `CitedFinite`. The linear algebra of closure at the eigenvalue 1, the invariant lift through a Gysin map, the three-level argument and closure at a finite depth are proved from Mathlib. Lean does not check the cited theorems, and the varieties and their cohomology enter as structures (`FiniteFieldSetting`, `PencilData`, `PencilCohomology`, `ComplexSetting`); it does not check the derivation of the principles from the axioms, which is given in the paper. No declaration in these files uses `Classical` directly; `Classical.choice` enters only through Mathlib (p-adic numbers, dimensions of vector spaces, indices of subgroups), as `#print axioms` shows.
+Lean checks that the Hodge conjecture follows from named hypotheses. `RMHodge.hodge` proves that, from `PrinciplesFinite` (the three closure theorems over finite fields), `CitedComplex` (Rosenschon–Srinivas) and `PlacesModel` (places close together, for models), every complex variety satisfies the rational Hodge conjecture in every codimension; `RMHodge.tate` proves the Tate conjecture over finite fields from `PrinciplesFinite` and `CitedFinite`. The linear algebra of closure at the eigenvalue 1, the invariant lift through a Gysin map, the three-level argument and closure at a finite depth are proved from Mathlib. Lean does not check the cited theorems, and the varieties and their cohomology enter as structures (`FiniteFieldSetting`, `PencilData`, `PencilCohomology`, `ComplexSetting`); it does not check the derivation of the principles from the axioms, which is given in the paper. No declaration in these files uses `Classical` directly; `Classical.choice` enters only through Mathlib (p-adic numbers, dimensions of vector spaces, indices of subgroups), as `#print axioms` shows.
 
 ## Files
 
 | File | Contents |
 |---|---|
-| `RM_Logic.lean` | Excluded middle and natural-number description as named principles. Lean core only. |
+| `RM_Logic.lean` | Excluded middle and natural-number description as named hypotheses. Lean core only. |
 | `RM_Hodge.lean` | The chain: closure at the eigenvalue 1, the three levels, closure at a finite depth, Step 1 (Tate over finite fields) and Step 2 (the place at infinity). Main theorems `RMHodge.hodge` and `RMHodge.tate`. |
 | `RM_Hodge_Audit.lean` | `#print axioms` for the main theorems and a scan of all `RMHodge.*` and `RMLogic.*` declarations for direct uses of `Classical`. |
 | `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` | Build setup: Lean 4.34.1, Mathlib v4.34.1. |
@@ -60,7 +60,7 @@ The `.txt` and `.pkl` files are saved outputs of these runs.
 
 ## Paper
 
-T. Eyo, *The Hodge and Tate Conjectures from the Closure Principles of Relational Mathematics*, preprint, Zenodo, 2026, doi:10.5281/zenodo.25586261.
+T. Eyo, *The Hodge and Tate Conjectures from the Axioms of Relational Mathematics*, preprint, Zenodo, 2026, doi:10.5281/zenodo.25586261.
 
 ## How to cite
 

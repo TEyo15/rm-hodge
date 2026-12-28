@@ -12,12 +12,12 @@ The proof has two steps.
 
 * **Step 1 (finite places).** For every smooth projective variety over a finite field and every
   codimension, the Tate conjecture holds. The proof is an induction on the dimension through a
-  Lefschetz pencil. Codimension 1 uses Geisser's theorem and A17 for Sha; codimension `d - 1`
+  Lefschetz pencil. Codimension 1 uses Geisser's theorem and Theorem 2.2 (one finite depth) for Sha; codimension `d - 1`
   uses Tate–Milne; the middle codimensions split a Tate class along the three Leray levels of the
-  pencil, using places close together (level 0), the reading R1 of A17 for Bloch–Kato Sha (level 1)
-  and "laws come together" read for Frobenius at the eigenvalue `1` (level 2).
+  pencil, using places close together (level 0), Proposition 5.2 for Bloch–Kato Sha (level 1)
+  and laws come together for Frobenius at the eigenvalue `1` (level 2).
 * **Step 2 (`∞`).** Through Rosenschon–Srinivas, Tate at a closed point of a model says that
-  Lichtenbaum cycles fill the closed classes there. Places close together, read for the closed points
+  Lichtenbaum cycles fill the closed classes there. Places close together, for the closed points
   of a model over a finitely generated ring, carries this to `∞`, and Rosenschon–Srinivas
   Theorem 1.1(a) turns it into the rational Hodge conjecture.
 
@@ -29,7 +29,7 @@ What is proved here from Mathlib (Sections 1 to 4):
   an equivariant Gysin map to an invariant class;
 * the three-level argument: a closed class that can be cleared level by level is algebraic;
 * closure at a finite depth: a subgroup of finite index `N` contains `N • x` for every `x`
-  (ruling A17: multiplying by `N` is scaling to depth `N`), and index `1` means the subgroup is
+  (Theorem 2.2: multiplying by `N` is scaling to depth `N`), and index `1` means the subgroup is
   everything.
 
 What enters as named hypotheses (Mathlib does not define these objects or prove these theorems):
@@ -41,22 +41,23 @@ What enters as named hypotheses (Mathlib does not define these objects or prove 
   projector, Geisser (arXiv:1801.02406, Theorem 1.1), Tate–Milne (Milne, *The Tate conjecture over
   finite fields*, Theorem 1.5, with Tate's `E¹`), the Leray and Gysin facts of the pencil,
   Rosenschon–Srinivas Theorems 1.1(a) and 1.4.
-* The three RM principles, `PrinciplesFinite` and `PlacesModel`, each derived from Admissibility
-  Axioms 0–9 in the paper (Section 2): one finite depth for a gluing defect (A2, A7; A17 for Sha,
-  whole-group form) read through A6 and A8 for Bloch–Kato Sha (R1), places close together (A4, A8,
-  A3) for points of a model, and laws come together (A5, A8) read for Frobenius (R2).
+* The three theorems on closure of the paper (Section 2), as `PrinciplesFinite` and `PlacesModel`:
+  one finite depth for a gluing defect (Theorem 2.2, from A2, A7 and A6, for the whole group),
+  places close together (Theorem 2.3, from A3, used from the closed points in through A2, A4 and
+  A8) for points of a model, and laws come together (Theorem 2.4, from A5 and A8) for Frobenius.
+  The paper proves them; here they enter as hypotheses.
 
-Logic (ruling A50): excluded middle enters as the named hypothesis `RMLogic.ExcludedMiddle`;
+Logic (paper, Section 2): excluded middle enters as the named hypothesis `RMLogic.ExcludedMiddle`;
 no declaration of this file uses `Classical` directly (checked in `RM_Hodge_Audit.lean`).
 
-Written 22 December 2026; principles renamed 23 December 2026.
+Written 22 December 2026; wording revised 28 December 2026 to match the paper.
 -/
 
 noncomputable section
 
 namespace RMHodge
 
-/-! ## 1. Closure at the eigenvalue `1` (R2) -/
+/-! ## 1. Closure at the eigenvalue `1` (Proposition 4.2) -/
 
 section Closure
 
@@ -71,7 +72,7 @@ def closer (F : V →ₗ[K] V) : V →ₗ[K] V := F - LinearMap.id
 def PartialClosure (F : V →ₗ[K] V) : Prop :=
   ∃ v : V, closer F v ≠ 0 ∧ closer F (closer F v) = 0
 
-/-- **Laws come together (A5, A8), read for a Frobenius:** no partial closure. -/
+/-- **Laws come together (Theorem 2.4), for a Frobenius:** no partial closure. -/
 def NoPartialClosure (F : V →ₗ[K] V) : Prop := ¬ PartialClosure F
 
 variable {F : V →ₗ[K] V}
@@ -83,7 +84,7 @@ theorem closed_of_closer_sq [RMLogic.ExcludedMiddle] (h : NoPartialClosure F) {v
     (hv : closer F (closer F v) = 0) : closer F v = 0 :=
   RMLogic.byContradiction fun hne => h ⟨v, hne, hv⟩
 
-/-- **R2 (semisimplicity at the eigenvalue `1`).** With no partial closure,
+/-- **Proposition 4.2 (semisimplicity at the eigenvalue `1`).** With no partial closure,
 `ker (F - 1)^k = ker (F - 1)` for every `k ≥ 1`: generalised closed classes are closed. -/
 theorem closed_of_closer_pow [RMLogic.ExcludedMiddle] (h : NoPartialClosure F) :
     ∀ k : ℕ, ∀ v : V, (closer F)^[k + 1] v = 0 → closer F v = 0 := by
@@ -182,14 +183,14 @@ theorem closed_le_alg_of_levels (T Alg L₁ L₂ : Submodule K H) (hAT : Alg ≤
 
 end Levels
 
-/-! ## 4. Closure at a finite depth (A17) -/
+/-! ## 4. Closure at a finite depth (Lemma 4.5) -/
 
 section Depth
 
 variable {G : Type*} [AddCommGroup G]
 
 /-- **Finite depth.** If the algebraic lattice `A` has finite index `N` in `G`, then `N • x ∈ A`
-for every `x`: every class closes at Exterior depth `N` (ruling A17). -/
+for every `x`: every class closes at Exterior depth `N` (Theorem 2.2). -/
 theorem depth_mem (A : AddSubgroup G) (x : G) : A.index • x ∈ A :=
   A.nsmul_index_mem x
 
@@ -320,33 +321,33 @@ structure CitedFinite (S : FiniteFieldSetting) (ℓ : ℕ) [Fact ℓ.Prime] : Ty
   fib_tate_iff : ∀ X P n h₁ h₂, S.Tate (P.fib (coh X P n h₁ h₂).s) (n - 1) ↔
     LinearMap.ker (closer (coh X P n h₁ h₂).frobW) ≤ (coh X P n h₁ h₂).algW
 
-/-- The three RM principles used in Step 1, each derived from Axioms 0–9 (paper, Section 2). -/
+/-- The three theorems on closure used in Step 1 (paper, Theorems 2.2 to 2.4), as hypotheses. -/
 structure PrinciplesFinite (S : FiniteFieldSetting) (ℓ : ℕ) [Fact ℓ.Prime] (C : CitedFinite S ℓ) :
     Prop where
-  /-- **One finite depth (A2, A7; A17 for Sha, whole-group form).** The gluing defect of an abelian variety
+  /-- **One finite depth (Theorem 2.2, for the whole group).** The gluing defect of an abelian variety
   over a global field closes at one finite depth: its divisible part is zero. -/
   a17 : ∀ G, S.IsAbelianSha G → S.DivZero G
-  /-- **A6 and A8 (re-description; no result depends on labels).** A17 holds for every defect of
+  /-- **A6 and A8 (re-description; no result depends on labels).** Theorem 2.2 holds for every defect of
   the Sha¹ shape once it holds for those of abelian varieties: `E[ℓ^∞] = H¹(E)(1) ⊗ ℚ_ℓ/ℤ_ℓ` is
-  the case `Y = E`, `n = 1` of the Bloch–Kato module, and the principle does not depend on which
+  the case `Y = E`, `n = 1` of the Bloch–Kato module, and the theorem does not depend on which
   motive or degree carries the defect. -/
   a6a8 : (∀ G, S.IsAbelianSha G → S.DivZero G) → ∀ G, S.DivZero G
-  /-- **Places close together (A4, A8), for points of a model.** A law that holds at
+  /-- **Places close together (Theorem 2.3), for points of a model.** A law that holds at
   every closed fibre of the pencil holds at its generic fibre. -/
   placesPencil : ∀ X (P : PencilData S X) n, (∀ s, S.Tate (P.fib s) n) → S.GTate P.Y n
-  /-- **Laws come together (A5, A8), read for Frobenius:** no partial closure, on the cohomology
+  /-- **Laws come together (Theorem 2.4), for Frobenius:** no partial closure, on the cohomology
   of every pencil and of every closed fibre. -/
   lawsH : ∀ X P n h₁ h₂, NoPartialClosure (C.coh X P n h₁ h₂).frob
   lawsW : ∀ X P n h₁ h₂, NoPartialClosure (C.coh X P n h₁ h₂).frobW
 
 variable {S : FiniteFieldSetting} {ℓ : ℕ} [Fact ℓ.Prime] {C : CitedFinite S ℓ}
 
-/-- **R1 derived.** Every defect of the Sha¹ shape has zero divisible part (A17 through A6, A8);
+/-- **Proposition 5.2.** Every defect of the Sha¹ shape has zero divisible part (Theorem 2.2 through A6, A8);
 in particular Bloch–Kato Sha at level 1. -/
 theorem r1 (R : PrinciplesFinite S ℓ C) (G : S.ShaOne) : S.DivZero G :=
   R.a6a8 R.a17 G
 
-/-- **Codimension 1** (Geisser + A17 for Sha + places close together), given Tate for divisors on every
+/-- **Codimension 1** (Geisser + Theorem 2.2 for Sha + places close together), given Tate for divisors on every
 closed fibre of a pencil. -/
 theorem tate_codim_one (R : PrinciplesFinite S ℓ C) (X : S.Var) (P : PencilData S X)
     (hfib : ∀ s, S.Tate (P.fib s) 1) : S.Tate X 1 :=
@@ -426,7 +427,7 @@ structure CitedComplex (S : FiniteFieldSetting) (T : ComplexSetting S) : Prop wh
   classes exactly when the rational Hodge conjecture holds. -/
   rs11a : ∀ X n, T.LichtInf X n → T.RatHodge X n
 
-/-- **Places close together, for the closed points of a model (A4, A8):** the law that
+/-- **Places close together (Theorem 2.3), for the closed points of a model:** the law that
 holds at every closed point holds at `∞`, with the same constant `1`. -/
 structure PlacesModel (S : FiniteFieldSetting) (T : ComplexSetting S) : Prop where
   transport : ∀ X n, (∀ s, T.LichtAt X s n) → T.LichtInf X n
